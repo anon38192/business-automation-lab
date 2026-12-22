@@ -14,3 +14,12 @@ Replay after failure, independent requests, invalid operations, stale tabs, cons
 - [x] Build public/ viewer, check desktop and mobile interactions and capture three or more states each.
 ### Task 3: Delivery
 - [x] Document commands and limitations, clone locally, test both flows, inspect tracked history and record results.
+
+## Portfolio redesign implementation plan
+
+**Goal** Make one decision and its evidence legible on a phone.
+**Architecture** Preserve snapshot transitions. Add context to new CRM log records and fall back to original text for older records. Use native browser controls.
+**Stack** Node, SQLite, HTML, CSS and JavaScript. See DESIGN.md.
+- [ ] Check the baseline and add failing tests for actual task IDs and viewport behavior.
+- [ ] Update the journal, main view, secondary controls and focus handling.
+- [ ] Run Node and browser tests, inspect captures, update the README and verify a clean export.

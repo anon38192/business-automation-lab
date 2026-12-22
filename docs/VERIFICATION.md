@@ -1,17 +1,19 @@
 # Local verification
 
-The Windows release was cloned from a local Git bundle under the desktop user's account. The release branch is main. Publication covers only the source and demo material.
+## Outcome-first release
 
-## Checks
+- Windows Node 24.19.0 and Ubuntu on WSL 2 Node 22.22.1 passed all 20 tests. The original 18 cover workflow rules, disk persistence, concurrent writes, resets and local request restrictions. Two new tests cover journal decisions, task identity and retries.
+- Chrome with Playwright 1.62.1 ran both workflows at 360 × 800, 390 × 844 and 1280 × 800. The replay result, primary action and two log entries fit without scrolling. Additional 320 and 640 CSS pixel reflow checks covered the replay and approved booking. Desktop and phone captures use the same local fixtures.
+- The browser checks Tab, Enter, keyboard focus after rendering, navigation state, control names, status region, horizontal fit, hidden history, failed navigation and retry. A separate Windows run launched node src/server.mjs from an export, stopped it and reopened the same SQLite file. The pending retry, invoice replay and booking draft worked after restart.
+- Review cases included opening the access request before the invoice, a follow-up before its original message, a pending write while another action runs, locked offer terms, the third booking at full price, a fully booked day and consent checks.
+- The screenshots are real local browser states. The silent GIF uses ten mobile captures at 3.2 seconds each. It skips intermediate actions. The synthetic week is fixed. Counters in the journal are sequence numbers.
 
-- Windows, Node 24.19.0, clean clone at 6d6684f. All 18 tests passed with node --test. The runtime has no third-party package dependencies.
-- Ubuntu under WSL 2, Node 22.22.1, clean temporary clone at 7da9165. All 18 tests passed. The CLI server returned both API snapshots over loopback. Node 22 reported an experimental SQLite warning. Later changes were documentation, images and line endings.
-- Local Chrome via Playwright 1.62.1. Desktop flow at 1280 pixels, narrow viewport checks at 360 pixels. Both tabs fit. This checks layout in Chrome, not physical phones. Existing local Playwright was used. The optional npm install command and a remote server or SSH tunnel were not tested. No Docker environment was available.
-- SQLite test closed and reopened a file database. The failed write, processed event IDs and booking draft survived. Two writes using one version produced one success and one conflict. A reset left the other workflow intact.
-- Simulated failures include a failed CRM write and an interrupted tab switch. A browser regression test reproduced stale controls after failed navigation. The fix removes them before the next page loads. The browser test also checks replay and failure banner colors, the post-retry label, approval, capacity controls and message eligibility.
-- Eight actual browser screenshots and one 32-second GIF made from those screenshots. The GIF is a timed sequence of states. It has no audio.
-- Source and Git history review covered tracked paths, authors, local paths, private identifiers, credential patterns and screenshot contents. Only synthetic examples, generic local author metadata and an example SSH destination were found. No credentials, real customer files, user-specific paths, external connectors or inherited project history were identified. This is a scoped review, not a security certification.
+## Limits
+
+The viewport checks use desktop Chrome. They do not establish physical phone, screen reader or real buyer usability. A proposed follow-up is to show the replay for five seconds to five new viewers and check whether four can identify the repeat, task count and journal. No participants were recruited.
+
+No live integrations or public server were tested. The Linux tests ran locally in WSL. Remote SSH transfer and forwarding, Docker and the optional npm install command were not tested.
 
 ## Recheck
 
-Run the README commands and inspect git status --short and git remote -v. Expect a clean working tree and the intended GitHub repository as origin. Browser capture mode intentionally replaces the screenshot files. Use the default mode for verification.
+Run the README test and optional browser commands. The default browser run uses an in-memory database. Capture mode replaces images. Check git status and inspect the screenshots before release.

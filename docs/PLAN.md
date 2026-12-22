@@ -20,6 +20,6 @@ Replay after failure, independent requests, invalid operations, stale tabs, cons
 **Goal** Make one decision and its evidence legible on a phone.
 **Architecture** Preserve snapshot transitions. Add context to new CRM log records and fall back to original text for older records. Use native browser controls.
 **Stack** Node, SQLite, HTML, CSS and JavaScript. See DESIGN.md.
-- [ ] Check the baseline and add failing tests for actual task IDs and viewport behavior.
-- [ ] Update the journal, main view, secondary controls and focus handling.
-- [ ] Run Node and browser tests, inspect captures, update the README and verify a clean export.
+- [x] Check the baseline and add failing tests for actual task IDs and viewport behavior.
+- [x] Update the journal, main view, secondary controls and focus handling.
+- [x] Run Node and browser tests, inspect captures, update the README and verify a clean export.

@@ -1,14 +1,14 @@
 # Business Automation Lab
 
-Two local demos for a small business. A repeated message leaves one task in the queue. An approved discount stops after the agreed number of bookings. You can try both, see each decision in the log and start over.
+**One invoice request arrived twice. Accounting got one task.** The log shows why the second copy was ignored. The Friday deadline then goes into the same task.
 
-**Personal portfolio demo.** The interface is in Russian. Every message, date and customer is fictional. Routing uses text rules, and messages use templates. All decisions run locally. The CRM, calendar and Telegram connections are simulated. No accounts, API keys, live data or outbound messages.
+[Watch both demos in 32 seconds](docs/walkthrough.gif) · [Run locally](#run-on-a-windows-pc) · [Verification notes](docs/VERIFICATION.md)
 
-[Watch the 32-second walkthrough](docs/walkthrough.gif) · [See all eight screenshots](docs/screens/) · [Verification notes](docs/VERIFICATION.md)
+**Personal demo with fictional data.** The Russian interface uses local rules and templates. CRM, calendar and Telegram connections are simulated. No accounts, API keys, live data or outbound messages.
 
-| Request handling | Booking offers |
-| --- | --- |
-| ![An invoice and an access request reach different teams](docs/screens/crm-routing.png) | ![Only customers who qualify can have a message preview](docs/screens/booking-approved.png) |
+![The replay leaves task 17 unchanged. Both decisions are visible in the journal.](docs/crm-replay-mobile.png)
+
+**Booking example.** Six seats are free, but only one discounted booking remains. The third booking pays full price. [See the approved offer on mobile](docs/booking-approved-mobile.png) or [browse all eight desktop screenshots](docs/screens/).
 
 ## Run on a Windows PC
 
@@ -24,7 +24,7 @@ node --test
 node src/server.mjs
 ```
 
-Expect 18 tests to pass. The server prints `Business Automation Lab  http://127.0.0.1:4173`. Open [the local app](http://127.0.0.1:4173) in your browser. Leave the terminal open. Stop with Ctrl+C. If the port is busy, set `$env:PORT='4174'` before starting and use the new port displayed. Some Node releases print an experimental SQLite warning.
+Expect 20 tests to pass. The server prints `Business Automation Lab  http://127.0.0.1:4173`. Open [the local app](http://127.0.0.1:4173) in your browser. Leave the terminal open. Stop with Ctrl+C. If the port is busy, set `$env:PORT='4174'` before starting and use the new port displayed. Some Node releases print an experimental SQLite warning.
 
 ## Run on a private Linux server
 
@@ -60,12 +60,14 @@ Open the same local URL. Stop both sessions with Ctrl+C when finished. To restar
 
 ## Walkthrough 1 · Requests
 
-Open **Обращения**. Use **Сбросить демо** to reset this tab's synthetic data and history. Each module has its own reset.
+Open **Обращения**. Use **Сбросить демо** to reset the selected module’s synthetic data and history across all browser tabs. Each module has its own reset.
 
-1. Click **Проверить** on **Новая заявка**, then on the repeat. Both carry event-101. [One invoice task remains](docs/screens/crm-replay.png).
-2. Process the follow-up. Its distinct event adds the Friday note to task 17. Process the separate request. [Technical support gets task 18](docs/screens/crm-routing.png).
-3. Click **Вызвать сбой**. The simulated write fails before a task is saved. [The pending item and error stay visible](docs/screens/crm-error.png). Refresh or restart, then click **Повторить**. [One new task appears](docs/screens/crm-retry.png). Another replay adds only a log entry.
-4. Try the sixth message. An unknown topic goes to **Ручной разбор** for review.
+1. Click **Обработать заявку**, then **Проверить повтор**. Both carry event-101. [One invoice task remains](docs/screens/crm-replay.png).
+2. Choose **Уточнить срок по счёту**. Its distinct event adds the Friday note to task 17. Choose **Проверить сбой программы**. [Technical support gets task 18](docs/screens/crm-routing.png).
+3. Click **Вызвать сбой**. The simulated write fails before a task is saved. [The pending item and error stay visible](docs/screens/crm-error.png). Refresh or restart, then click **Повторить запись**. [One new task appears](docs/screens/crm-retry.png). Another replay adds only a log entry.
+4. Choose **Разобрать неясный запрос**. An unknown topic goes to **Ручной разбор** for review.
+
+The large button suggests the next example. Other cases are available below it. The journal shows the newest actions first. Expand **Подробности событий** to check the event IDs. Older saved logs retain the original text. Task numbers depend on the order of the examples.
 
 The invoice, document and access categories are computed from Russian words. A fixed synthetic request key links related messages. There is no language model or automatic inference of conversation context. The first processed event for a request opens its task even if a follow-up arrives first.
 
@@ -73,8 +75,8 @@ The invoice, document and access categories are computed from Russian words. A f
 
 Open **Запись и акции**. The calendar uses a fixed example week in January 2027.
 
-1. [Look for days below 50% occupancy](docs/screens/booking-week.png). Choose Monday. Pick 15% for two bookings, then **Подготовить пост**. [Review the template](docs/screens/booking-draft.png). You can discard the draft.
-2. Select **Согласовать пост**. Nothing is sent. Click **+ Тестовая запись** once. [One discounted place remains](docs/screens/booking-approved.png). Click twice more. [The third booking has no discount](docs/screens/booking-cap.png).
+1. [Look for days below 50% occupancy](docs/screens/booking-week.png). Monday is selected on a fresh start. Pick 15% for two bookings, then **Подготовить пост**. [Review the template](docs/screens/booking-draft.png). You can discard the draft.
+2. Select **Согласовать пост**. Nothing is sent. Expand **Согласованный текст** to review the approved template. Click **+ Тестовая запись** once. [One discounted place remains](docs/screens/booking-approved.png). Click twice more. [The third booking has no discount](docs/screens/booking-cap.png).
 3. Expand **Пример сообщения** for a qualifying customer. Only two of four have both consent and at least 60 days since their last visit. No text is produced for the others.
 
 The lab permits one offer at a time, discounts of 5%, 10% or 15%, and one to three places within capacity. Approval rechecks availability. A booking uses a discount only on the approved date while places remain. The example counts bookings, not unique people.
@@ -99,7 +101,7 @@ $env:NODE_PATH = Join-Path $qa 'node_modules'
 node tools/preview.cjs
 ```
 
-Expect `Desktop and mobile checks passed`. Add `--capture` to replace the eight screenshots. This check uses an in-memory database. It leaves local demo sessions intact.
+Expect `Desktop and mobile checks passed`. Add `--capture` to refresh the eight desktop screenshots and two mobile images. It also writes temporary frames under ignored `work/`. The GIF is a separate export. This check uses an in-memory database. It leaves local demo sessions intact.
 
 ## Planned only
 

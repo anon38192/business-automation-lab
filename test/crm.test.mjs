@@ -77,3 +77,21 @@ test('bad actions cannot change state or bypass failed write', () => {
   assert.equal(s.tasks.length, 0);
   assert.deepEqual(s.pending, ['failure']);
 });
+
+test('decision metadata ties a replay to the actual invoice even out of order', () => {
+  const s = initial();
+  for (const id of ['other', 'new', 'repeat', 'update']) apply(s, {type:'process', id});
+  assert.deepEqual(s.log.map(row => [row.eventId, row.decision, row.taskId]), [
+    ['update','updated',18], ['repeat','duplicate',18], ['new','created',18], ['other','created',17]
+  ]);
+});
+
+test('retry metadata distinguishes a failed write from its recovery', () => {
+  const s = initial();
+  apply(s, {type:'process', id:'failure'});
+  assert.equal(s.log[0].decision, 'failed');
+  assert.equal(s.log[0].taskId, null);
+  apply(s, {type:'retry', id:'failure'});
+  assert.equal(s.log[0].decision, 'retried');
+  assert.equal(s.log[0].taskId, 17);
+});

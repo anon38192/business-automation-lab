@@ -33,14 +33,17 @@ export function apply(state, action) {
   const event = scenarios.find(e=>e.id===action?.id);
   if (!event || !['process','retry'].includes(action?.type)) throw new Error('Unknown CRM action');
   if (action.type==='retry' && event.id!=='failure') throw new Error('Only failed writes can be retried');
-  const log = (kind,text)=>state.log.unshift({kind,text:`[${event.key}] ${text}`});
+  const log = (decision, kind, text) => state.log.unshift({
+    eventId: event.id, taskId: state.links[event.request] ?? null, decision,
+    kind, text: `[${event.key}] ${text}`
+  });
   if (state.processed.includes(event.key)) {
-    log('warn',`Дубликат отклонён: ${event.text} Повторная задача не создана.`);
+    log('duplicate','warn',`Дубликат отклонён: ${event.text} Повторная задача не создана.`);
     return state;
   }
   if (event.id==='failure' && action.type==='process') {
     if (!state.pending.includes(event.id)) state.pending.push(event.id);
-    log('error','Ошибка записи в тестовой CRM: акт не записан. Можно повторить запись.');
+    log('failed','error','Ошибка записи в тестовой CRM: акт не записан. Можно повторить запись.');
     return state;
   }
   if (action.type==='retry' && !state.pending.includes(event.id)) throw new Error('No failed write to retry');
@@ -56,9 +59,9 @@ export function apply(state, action) {
   state.processed.push(event.key);
   state.pending = state.pending.filter(id=>id!==event.id);
   if (event.id==='update') {
-    log('ok',`${created?'Создана задача':'Обновлена задача'} #${task.id}: ${event.text}${created?' Исходная заявка ещё не обработана.':''}`);
+    log(created?'created':'updated','ok',`${created?'Создана задача':'Обновлена задача'} #${task.id}: ${event.text}${created?' Исходная заявка ещё не обработана.':''}`);
   } else {
-    log(classification.category==='unknown'?'warn':'ok',`${created?'Создана задача':'Заявка связана с задачей'} #${task.id}: ${task.title}. Отдел: ${task.department}.${action.type==='retry'?' Повторная запись выполнена.':''}`);
+    log(action.type==='retry'?'retried':created?'created':'linked', classification.category==='unknown'?'warn':'ok',`${created?'Создана задача':'Заявка связана с задачей'} #${task.id}: ${task.title}. Отдел: ${task.department}.${action.type==='retry'?' Повторная запись выполнена.':''}`);
   }
   return state;
 }

@@ -1,0 +1,78 @@
+*{box-sizing:border-box}
+:root{font:16px/1.45 "Segoe UI",Arial,sans-serif;color:#142f2b;background:#f3f5f1;--ink:#123b32;--line:#dfe6e1;--quiet:#526b65}
+body,p,h1,h2,h3,ol{margin:0}
+header{background:#113831;color:white}
+.bar,main,footer{width:min(1140px,93%);margin:auto}
+.bar,.brand,nav,.row,.controls{display:flex;align-items:center;gap:14px}
+.bar,.row{justify-content:space-between}
+.brand{font-size:21px;gap:9px;letter-spacing:-.7px}
+nav a{padding:21px 12px;color:#c5d6d1;text-decoration:none;border-bottom:3px solid transparent;font-weight:600}
+nav .selected,nav a:hover{color:#c3f898;border-color:currentColor}
+.demo{color:#d8e6e2;font-size:14px}
+h1{font-size:clamp(25px,3vw,38px);letter-spacing:-1.3px;line-height:1.2}
+.intro{margin:28px 0 22px}
+.intro p,.sub,.hint,small,footer{color:var(--quiet)}
+.intro p,.sub{margin-top:7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+section{padding:21px 24px;background:white;border-radius:19px;border:1px solid var(--line);margin-bottom:16px;box-shadow:0 3px 8px #18352a04}
+h2{font-size:20px;letter-spacing:-.4px}
+h3{font-size:17px;margin-top:8px}
+.event{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:11px}
+.event,.client{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.event>small{align-self:start;padding-top:3px;font-weight:700;color:#54796d}
+.event p,.client p,article p{font-size:15px;margin-top:2px;color:#344f49}
+.event div small{font:12px Consolas,monospace}
+button,select{line-height:1.2;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;background:var(--ink);color:white;padding:11px 15px;border:1px solid transparent;border-radius:10px}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #649ce4;outline-offset:2px}
+.reset,.outline,select,.day{background:#fff;color:var(--ink);border-color:#ccd8d2}
+.reset{white-space:nowrap}
+button:hover:enabled,.day[aria-pressed=true]{background:#d8f8ba;color:#133a29;border-color:#76a74f}
+.tag,li b{display:inline-block;font-size:13px;font-weight:600;border-radius:7px;padding:4px 9px}
+.ok{background:#dff5e7;color:#106040}
+.warn{background:#fff0d4;color:#884d0b}
+.error,.alert{background:#ffe5dd;color:#983b27}
+.muted{background:#eef1f0;color:#51655d}
+article,.empty,.alert{margin-top:14px;padding:15px 18px;border-radius:12px;background:#f0f6f2}
+article small{font-weight:bold;font-size:15px;margin-right:8px}
+article .tag{background:white}
+.empty{padding:28px 20px;text-align:center;color:#47665c}
+.alert{background:#ffe5dd;margin-bottom:12px}
+ol{list-style:none;padding:0;max-height:320px;overflow:auto}
+li{display:flex;align-items:start;gap:12px;border-top:1px solid var(--line);padding:11px 0;font-size:14px}
+li:first-child{margin-top:13px}
+.hint,footer{font-size:14px}
+.hint{margin:12px 0 0}
+footer{padding:16px 0 24px;border-top:1px solid var(--line);margin-top:18px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:14px}
+.day{display:grid;gap:6px;justify-items:start;text-align:left;background:#f7f8f6;padding:12px}
+.day.low{background:#eef9e6;border-color:#bfddb0}
+.day[aria-pressed=true]{outline:2px solid #347955;outline-offset:1px}
+.day:disabled{cursor:default;opacity:.72}
+meter{width:100%;height:13px;accent-color:#478366}
+meter::-webkit-meter-bar{background:#e2e8e4;border:0}
+meter::-webkit-meter-optimum-value{background:#49816f}
+.controls{margin:18px 0}
+label{flex:1;font-size:14px}
+select{display:block;width:100%;margin-top:6px}
+.add{margin-top:12px;display:block}
+.post{margin-bottom:14px;background:#edf5fb}
+.post p{margin:10px 0;font-size:17px}
+summary{font-size:14px;font-weight:600;cursor:pointer;color:#166745;margin-top:4px}
+#status:not(:empty){position:sticky;top:5px;z-index:2;padding:10px 14px;margin-top:14px;border-radius:10px;font-size:14px}
+@media(max-width:850px){
+.grid{grid-template-columns:1fr;gap:12px}
+.week{grid-template-columns:repeat(4,1fr)}
+.bar{flex-wrap:wrap;padding-top:12px;gap:6px}
+nav{order:3;width:100%}nav a{padding:10px 0}
+}
+@media(max-width:540px){
+section{padding:15px;border-radius:14px}
+.intro{flex-direction:column;align-items:start;margin:17px 0}
+.demo{font-size:11px}.brand{font-size:17px}
+.event{grid-template-columns:1fr auto;gap:6px}
+.event>small{display:none}
+.event button,.day{padding:10px 7px;font-size:13px}
+.week{gap:7px}.day{min-width:0}
+h2{font-size:18px}.tag{padding:4px 6px;font-size:12px}
+.row{gap:6px}footer{font-size:13px}
+}

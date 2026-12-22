@@ -1,6 +1,6 @@
 # Local verification
 
-The Windows release was cloned from a local Git bundle under the desktop user's account. No remote is configured. Suggested public repository name is business-automation-lab. Publication is pending a separate decision.
+The Windows release was cloned from a local Git bundle under the desktop user's account. The release branch is main. Publication covers only the source and demo material.
 
 ## Checks
 
@@ -14,4 +14,4 @@ The Windows release was cloned from a local Git bundle under the desktop user's 
 
 ## Recheck
 
-Run the README commands and inspect git status --short and git remote -v. Expect empty output for both in a clean local delivery. Browser capture mode intentionally replaces the screenshot files. Use the default mode for verification.
+Run the README commands and inspect git status --short and git remote -v. Expect a clean working tree and the intended GitHub repository as origin. Browser capture mode intentionally replaces the screenshot files. Use the default mode for verification.

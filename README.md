@@ -14,9 +14,11 @@ Two local demos for a small business. A repeated message leaves one task in the 
 
 Use a current Node.js 24 release, a browser and a writable folder. Tested with Node 24.19.0 on Windows and Node 22.22.1 on Ubuntu. SQLite comes with Node. No npm install or build step. Git is optional if you extract a ZIP.
 
-Open PowerShell in the folder containing this README. Run these commands.
+For a fresh copy, run the following in PowerShell from a writable parent folder. Skip the first two commands if you already opened PowerShell in the extracted ZIP folder containing this README.
 
 ```powershell
+git clone https://github.com/anon38192/business-automation-lab.git
+cd business-automation-lab
 node --version
 node --test
 node src/server.mjs
@@ -28,7 +30,7 @@ Expect 18 tests to pass. The server prints `Business Automation Lab  http://127.
 
 Use an unprivileged account with Node 24, Git and SSH access. This example transfers only committed files from your local repository. Replace `demo@server.example` with your own SSH destination. Choose a new directory for the first install. The app always listens on loopback.
 
-From PowerShell in the project folder, with Git and OpenSSH installed, run
+Use a Git clone for this step. From PowerShell in the project folder, with Git and OpenSSH installed, run
 
 ```powershell
 git archive --format=tar.gz -o "$env:TEMP/lab-release.tar.gz" HEAD
@@ -105,3 +107,7 @@ Expect `Desktop and mobile checks passed`. Add `--capture` to replace the eight 
 4. Document checks and article planning with conversion feedback.
 
 Neither module is implemented. No real client results are claimed.
+
+## License
+
+This source-visible portfolio project has no open-source license. No additional permission to reuse, modify or redistribute the project is granted. GitHub platform terms and applicable law still apply.
